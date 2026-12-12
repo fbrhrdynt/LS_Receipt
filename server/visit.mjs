@@ -53,6 +53,7 @@ export const server = http.createServer(async (req, res) => {
   } catch (e) { console.error('ORVA ingest failed:', e.message); }
 });
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+// Listens unless imported by a test (RECEIPT_VISIT_NO_LISTEN=1); pm2 runs it through its own wrapper.
+if (!process.env.RECEIPT_VISIT_NO_LISTEN) {
   server.listen(PORT, '127.0.0.1', () => console.log(`LS Receipt visitor relay on 127.0.0.1:${PORT}`));
 }
