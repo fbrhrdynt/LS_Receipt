@@ -2,6 +2,7 @@ import React from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import ScrollToTop from '@/components/ScrollToTop';
+import VisitorGate from '@/components/VisitorGate';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import HomePage from '@/pages/HomePage';
@@ -14,6 +15,7 @@ function App() {
       <LanguageProvider>
         <Router>
           <ScrollToTop />
+          <VisitorGate />
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/generator" element={<ReceiptGeneratorPage />} />
